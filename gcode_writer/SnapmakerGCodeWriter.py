@@ -53,10 +53,13 @@ class SnapmakerGCodeWriter(MeshWriter):
 
         self._header_version = machine.get('header_version', 1) if machine else -1
 
-    def write(self, stream, node, mode=FileWriter.OutputMode.BinaryMode) -> None:
+    def write(self, stream, node, mode=FileWriter.OutputMode.BinaryMode, mime_type=None, **kwargs) -> bool:
+
         """Writes the G-code for the entire scene to a stream.
 
         Copied from GCodeWriter, do little modifications.
+        Cura 5.11+ passes `mime_type` into writer.write(); accept it for compatibility.
+
         """
 
         if mode != MeshWriter.OutputMode.TextMode:
